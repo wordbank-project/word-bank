@@ -77,8 +77,12 @@ That's it.
 
 - **On-device** — your reading list, words, sentences, and notes are stored locally and work fully offline.
 - **No account, no cloud, no tracking** — there is no server holding your data.
-- **The community feed is anonymous** — [word-bank-server](https://github.com/wordbank-project/word-bank-server) stores only a saved *word* and its public dictionary data (definition, part of speech, phonetic) to power the marketing site's live word wall. It never receives your reading list, your sentences, or your notes.
-- **One feature sends text you wrote** — "Analyze a sentence" posts that one sentence to the AI endpoint, per request, and says so on screen. Nothing else does.
+- **The community feed is anonymous** — [word-bank-server](https://github.com/wordbank-project/word-bank-server) stores only a saved *word* and its public dictionary data (definition, part of speech, phonetic) to power the marketing site's live word wall. The feed never receives your reading list, your sentences, or your notes.
+- **Two AI features send text you wrote, only when you tap them** — "Analyze a sentence" sends that one sentence, and "Analyze notes" sends that book's notes with its title and author. The app tells you what is sent.
+
+## 🤝 Contributing
+
+Bug reports, translations and code are all welcome. See the **[contribution guide](./CONTRIBUTING.md)** to get set up.
 
 ## Architecture
 
@@ -98,7 +102,7 @@ Open Library                       wiktapi.dev                  word-bank-server
                                                         (marketing · live word wall)
 ```
 
-The app talks directly to the dictionary and book-search services and stores everything locally. The only data that leaves your device is anonymized saved words flowing to `word-bank-server`, which the marketing site reads back for its word wall — plus any sentence you explicitly ask the AI to analyze.
+The app talks directly to the dictionary and book-search services and stores everything locally. The only data that leaves your device is anonymized saved words flowing to `word-bank-server`, which the marketing site reads back for its word wall — plus any sentence or book notes you explicitly ask the AI to analyze.
 
 **Where it runs:** the site and the web app are static builds on Netlify. `wiktapi.dev` and `word-bank-server` run as containers on a single DigitalOcean droplet, reached through a Cloudflare Tunnel — the droplet accepts no inbound connections, so both services are bound to loopback and the tunnel is the only route in.
 
