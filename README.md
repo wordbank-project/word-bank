@@ -25,7 +25,7 @@ Word Bank is free, open source, and has no ads — and it stays that way. There'
 | --- | --- |
 | **[word-bank-app](https://github.com/wordbank-project/word-bank-app)** | The Expo / React Native app — Android and web today, iOS on the way |
 | **[word-bank-site](https://github.com/wordbank-project/word-bank-site)** | The marketing / showcase site (Astro, in English, Dutch and French) |
-| **[word-bank-server](https://github.com/wordbank-project/word-bank-server)** | The community word feed behind the site's live word wall, plus the AI sentence-analysis and suggestion endpoints |
+| **[word-bank-server](https://github.com/wordbank-project/word-bank-server)** | The community word feed behind the site's live word wall, plus the AI endpoints: sentence analysis, book-notes analysis and suggestions |
 | **[wiktapi.dev](https://github.com/jensrot/wiktapi.dev)** | Self-hosted multilingual dictionary API (Wiktionary/kaikki data) |
 
 ## What it does
@@ -37,7 +37,9 @@ Word Bank is free, open source, and has no ads — and it stays that way. There'
 - **All your words in one place** — the Words List gathers every word from every book; search, filter by part of speech, and sort A–Z, by book, or by most recently added.
 - **Practice what you saved** — flip-through flashcards with per-word "still learning" / "knew it" counters, an optional daily reminder, and a stats screen for what you keep forgetting.
 - **Read in your language** — **English, French and Dutch** are live today, served from our own dictionary instance. The underlying Wiktionary data covers 100+ languages, so a self-hosted instance can serve any of them. See [Want another language?](#want-another-language) below.
-- **Analyze a sentence with AI** — paste a sentence you got stuck on and get it explained in plain language, powered by [Groq](https://console.groq.com/).
+- **Analyze a sentence with AI** — paste a sentence you got stuck on and get it explained in plain language.
+- **Analyze your book notes with AI** — get the meaning behind your notes on a book, and anything you may have missed, without spoilers past where you are.
+- Both AI features are powered by [Groq](https://console.groq.com/), with [Cerebras](https://cloud.cerebras.ai/) as a fallback when Groq hits its rate limit.
 - **Private & offline** — no account, no cloud, no tracking; everything is stored on your device.
 - **Dark mode** included.
 
@@ -78,7 +80,9 @@ That's it.
 - **On-device** — your reading list, words, sentences, and notes are stored locally and work fully offline.
 - **No account, no cloud, no tracking** — there is no server holding your data.
 - **The community feed is anonymous** — [word-bank-server](https://github.com/wordbank-project/word-bank-server) stores only a saved *word* and its public dictionary data (definition, part of speech, phonetic) to power the marketing site's live word wall. The feed never receives your reading list, your sentences, or your notes.
-- **Two AI features send text you wrote, only when you tap them** — "Analyze a sentence" sends that one sentence, and "Analyze notes" sends that book's notes with its title and author. The app tells you what is sent.
+- **Two AI features send text you wrote, only when you tap them** — "Analyze a sentence" sends that one sentence, and "Analyze notes" sends that book's notes with its title and author. `word-bank-server` passes it to Groq, or to Cerebras when Groq is rate limited. The app tells you what is sent.
+- **Lookups** — book searches go to Open Library, words to the dictionary and (English only) Datamuse, and a word you tap **Translate to** on goes to Google Translate.
+- **Full details** — the [privacy page](https://wordbankapp.com/privacy) lists everything that is sent, and where.
 
 ## 🤝 Contributing
 
@@ -102,7 +106,7 @@ Open Library                       wiktapi.dev                  word-bank-server
                                                         (marketing · live word wall)
 ```
 
-The app talks directly to the dictionary and book-search services and stores everything locally. The only data that leaves your device is anonymized saved words flowing to `word-bank-server`, which the marketing site reads back for its word wall — plus any sentence or book notes you explicitly ask the AI to analyze.
+The app talks directly to the dictionary and book-search services and stores everything locally. Besides those lookups, the only data that leaves your device is anonymized saved words flowing to `word-bank-server`, which the marketing site reads back for its word wall — plus any sentence or book notes you explicitly ask the AI to analyze, which the server passes to Groq (or Cerebras).
 
 **Where it runs:** the site and the web app are static builds on Netlify. `wiktapi.dev` and `word-bank-server` run as containers on a single DigitalOcean droplet, reached through a Cloudflare Tunnel — the droplet accepts no inbound connections, so both services are bound to loopback and the tunnel is the only route in.
 
@@ -123,6 +127,7 @@ Each repo has its own README with full setup; the short version:
 cd wiktapi.dev      && pnpm install && pnpm --filter @wiktapi/api run dev
 
 # Word bank REST API — word feed + AI; set GROQ_API_KEY to enable the AI routes
+# (and optionally CEREBRAS_API_KEY as the fallback when Groq is rate limited)
 cd word-bank-server && npm install && npm run dev
 
 # Marketing site
