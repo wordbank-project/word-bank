@@ -118,7 +118,7 @@ Word Bank promises no account and no tracking in the app, and keeps people's dat
 
 - Return early instead of nesting conditions.
 - Use braces around every `if`, `for` and `while` body.
-- Add a JSDoc comment to functions, matching the code around them.
+- Add a [TSDoc](https://tsdoc.org/) comment to functions, matching the code around them.
 - Never commit API keys or `.env` files.
 
 ## License
