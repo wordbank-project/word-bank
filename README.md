@@ -27,6 +27,7 @@ Word Bank is free, open source, and has no ads — and it stays that way. There'
 | **[word-bank-site](https://github.com/wordbank-project/word-bank-site)** | The marketing / showcase site (Astro, in English, Dutch and French) |
 | **[word-bank-server](https://github.com/wordbank-project/word-bank-server)** | The community word feed behind the site's live word wall, plus the AI endpoints: sentence analysis, book-notes analysis and suggestions |
 | **[wiktapi.dev](https://github.com/jensrot/wiktapi.dev)** | Self-hosted multilingual dictionary API (Wiktionary/kaikki data) |
+| **[random-reads](https://github.com/wordbank-project/random-reads)** | Our npm package with random words, sentences and books in English, Dutch and French. [Adding a language](https://github.com/wordbank-project/random-reads/blob/main/CONTRIBUTING.md) is a good first contribution |
 
 ## What it does
 
@@ -73,7 +74,7 @@ Worth knowing before you ask: an edition describes words *in* that language — 
 
 That's it.
 
-> **Tip — an empty field is a suggestion.** Wherever text types itself into an input, pressing the button with the field still empty accepts whatever is showing. It works on book search, the custom-book title (which fills in the author and year to match), the add-a-word field, and the Analyze screen — all AI-generated examples in your chosen language. On the Words List it cycles words you have already saved instead. Handy when you want to try something without having to think of it first.
+> **Tip — an empty field is a suggestion.** Wherever text types itself into an input, pressing the button with the field still empty accepts whatever is showing. It works on book search, the custom-book title (which fills in the author and year to match), the add-a-word field, and the Analyze screen — all AI-generated examples in your chosen language, or built-in ones from [random-reads](https://github.com/wordbank-project/random-reads) when the AI can't be reached. On the Words List it cycles words you have already saved instead. Handy when you want to try something without having to think of it first.
 
 ## Privacy
 
@@ -94,6 +95,7 @@ Bug reports, translations and code are all welcome. See the **[contribution guid
                         ┌──────────────────────────────┐
                         │        word-bank-app         │   Expo / React Native
                         │   Android · web · iOS soon   │   — on-device, offline
+                        │   random-reads (built in)    │   — example words, sentences, books
                         └──┬─────────────┬───────────┬─┘
         book search        │  definitions│           │  saved words · AI
     ┌──────────────────────┘             │           └──────────────────┐
@@ -108,6 +110,8 @@ Open Library                       wiktapi.dev                  word-bank-server
 
 The app talks directly to the dictionary and book-search services and stores everything locally. Besides those lookups, the only data that leaves your device is anonymized saved words flowing to `word-bank-server`, which the marketing site reads back for its word wall — plus any sentence or book notes you explicitly ask the AI to analyze, which the server passes to Groq (or Cerebras).
 
+The app's example words, sentences and books come from the AI on `word-bank-server`. When that can't be reached, it uses the ones from `random-reads`, an npm package that's built into the app and works offline.
+
 **Where it runs:** the site and the web app are static builds on Netlify. `wiktapi.dev` and `word-bank-server` run as containers on a single DigitalOcean droplet, reached through a Cloudflare Tunnel — the droplet accepts no inbound connections, so both services are bound to loopback and the tunnel is the only route in.
 
 ## Built with
@@ -116,6 +120,7 @@ The app talks directly to the dictionary and book-search services and stores eve
 - **Site** — Astro (static), Tailwind CSS v4, TypeScript
 - **Server** — Node, Express, and Node's built-in `node:sqlite`
 - **Dictionary API** — Nitro, better-sqlite3, a single SQLite file built from Wiktionary dumps
+- **Example suggestions** — [random-reads](https://www.npmjs.com/package/random-reads), our own TypeScript package without dependencies
 - **Data** — Wiktionary via [kaikki.org](https://kaikki.org) (definitions), [Open Library](https://openlibrary.org) (books), [Datamuse](https://www.datamuse.com/api/) (English autocomplete), [Groq](https://console.groq.com/) (AI, with [Cerebras](https://cloud.cerebras.ai/) as a second free tier it falls back to on a rate limit)
 
 ## Run it yourself
@@ -147,6 +152,7 @@ Point the app and site at your own servers with the `EXPO_PUBLIC_*` / `PUBLIC_*`
 - **Site** — https://github.com/wordbank-project/word-bank-site
 - **Server** — https://github.com/wordbank-project/word-bank-server
 - **Dictionary API** — https://github.com/wordbank-project/wiktapi.dev
+- **Random words, sentences and books** — https://github.com/wordbank-project/random-reads
 
 ## License
 

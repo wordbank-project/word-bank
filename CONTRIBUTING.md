@@ -12,6 +12,7 @@ Thanks for helping out! Bug reports, translations, documentation and code are al
 | The Android, iOS or web app | [word-bank-app](https://github.com/wordbank-project/word-bank-app) |
 | The word feed or AI features | [word-bank-server](https://github.com/wordbank-project/word-bank-server) |
 | The website or its translations | [word-bank-site](https://github.com/wordbank-project/word-bank-site) |
+| The built-in example words, sentences and books, or their languages | [random-reads](https://github.com/wordbank-project/random-reads) ([its own guide](https://github.com/wordbank-project/random-reads/blob/main/CONTRIBUTING.md)) |
 
 You only need the repository you're changing. By default, the site works without the server.
 
