@@ -17,8 +17,6 @@ Word Bank is free, open source, and has no ads — and it stays that way. There'
 * [Liberapay](https://liberapay.com/jensrot) 
 * [Ko-fi](https://ko-fi.com/jensrot)
 
-<!-- TODO: add github sponsor and buy me a coffee -->
-
 ## Source code
 
 | Repository | What's inside |
