@@ -138,6 +138,10 @@ cd word-bank-site   && npm install && npm run dev
 
 # The app — needs a custom dev client, it does not run in Expo Go
 cd word-bank-app    && npm install && npm run dev
+
+# Random words, sentences and books — a library, so there is no server to start.
+# The app installs it from npm; you only need this to change it or add a language
+cd random-reads     && npm install && npm test && npm run build
 ```
 
 Point the app and site at your own servers with the `EXPO_PUBLIC_*` / `PUBLIC_*` environment variables documented in each repo's `.env.example`.
