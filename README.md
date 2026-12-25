@@ -25,7 +25,7 @@ Word Bank is free, open source, and has no ads — and it stays that way. There'
 | **[word-bank-site](https://github.com/wordbank-project/word-bank-site)** | The marketing / showcase site (Astro, in English, Dutch and French) |
 | **[word-bank-server](https://github.com/wordbank-project/word-bank-server)** | The community word feed behind the site's live word wall, plus the AI endpoints: sentence analysis, book-notes analysis and suggestions |
 | **[wiktapi.dev](https://github.com/jensrot/wiktapi.dev)** | Self-hosted multilingual dictionary API (Wiktionary/kaikki data) |
-| **[random-reads](https://github.com/wordbank-project/random-reads)** | Our npm package with random words, sentences and books in English, Dutch and French. [Adding a language](https://github.com/wordbank-project/random-reads/blob/main/CONTRIBUTING.md) is a good first contribution |
+| **[random-reads](https://github.com/wordbank-project/random-reads)** | Our npm package with random words, sentences and books in English, Dutch, French and Greek. [Adding a language](https://github.com/wordbank-project/random-reads/blob/main/CONTRIBUTING.md) is a good first contribution |
 
 ## What it does
 
@@ -35,7 +35,7 @@ Word Bank is free, open source, and has no ads — and it stays that way. There'
 - **Make words stick** — save each word with the sentence you found it in and your own notes; write a review and notes per book.
 - **All your words in one place** — the Words List gathers every word from every book; search, filter by part of speech, and sort A–Z, by book, or by most recently added.
 - **Practice what you saved** — flip-through flashcards with per-word "still learning" / "knew it" counters, an optional daily reminder, and a stats screen for what you keep forgetting.
-- **Read in your language** — **English, French and Dutch** are live today, served from our own dictionary instance. The underlying Wiktionary data covers 100+ languages, so a self-hosted instance can serve any of them. See [Want another language?](#want-another-language) below.
+- **Read in your language** — **English, French, Dutch and Greek** are live today, served from our own dictionary instance. The underlying Wiktionary data covers 100+ languages, so a self-hosted instance can serve any of them. See [Want another language?](#want-another-language) below.
 - **Analyze a sentence with AI** — paste a sentence you got stuck on and get it explained in plain language.
 - **Analyze your book notes with AI** — get the meaning behind your notes on a book, and anything you may have missed, without spoilers past where you are.
 - Both AI features are powered by [Groq](https://console.groq.com/), with [Cerebras](https://cloud.cerebras.ai/) as a fallback when Groq hits its rate limit.
@@ -46,7 +46,7 @@ Word Bank is free, open source, and has no ads — and it stays that way. There'
 
 Word Bank works just as well as a study companion for a language you're learning. Reading real books is one of the best ways to build vocabulary, and Word Bank keeps every new word tied to the book and the sentence where you met it.
 
-- **Definitions in the language itself** — set the dictionary language to the one you're studying (French or Dutch today, English too) and every word is explained in that language, the way a learner's dictionary does it. Good for thinking in the language instead of translating back and forth.
+- **Definitions in the language itself** — set the dictionary language to the one you're studying (French, Dutch or Greek today, English too) and every word is explained in that language, the way a learner's dictionary does it. Good for thinking in the language instead of translating back and forth.
 - **Translate a word when you need to** — each saved word has a tap-to-reveal **Translate to** button for your native language, for when the definition alone doesn't click. It's never shown until you ask, so it doesn't get in the way of learning.
 - **Remember it in context** — save the exact sentence from the book, and add your own example sentence and notes, like a gender, a conjugation, or a false friend to watch out for.
 - **Practice with flashcards** — the Memory tab quizzes you on the words you saved, puts the ones you haven't learned yet first, and shows which words you keep forgetting. An optional daily reminder nudges you to practice every day.
@@ -60,7 +60,7 @@ Learning a language that isn't available yet? See below.
 
 **[Open an issue](https://github.com/wordbank-project/word-bank/issues/new) and name the language.** If it has a Wiktionary edition, I'll build it and deploy it to the dictionary server — no app update needed, the new language simply starts working.
 
-Three are live today: English, French and Dutch. Adding one isn't a code change; it's importing that edition's Wiktionary data into the dictionary database and shipping it to the server on DigitalOcean. Kaikki publishes around twenty editions, so most widely-spoken languages are available.
+Four are live today: English, French, Dutch and Greek. Adding one isn't a code change; it's importing that edition's Wiktionary data into the dictionary database and shipping it to the server on DigitalOcean. Kaikki publishes around twenty editions, so most widely-spoken languages are available.
 
 Worth knowing before you ask: an edition describes words *in* that language — the French edition defines words in French. So "French" means French definitions of French words, which is what you want for reading in French, and not a French-to-English translation dictionary.
 
@@ -99,7 +99,7 @@ Bug reports, translations and code are all welcome. See the **[contribution guid
     ┌──────────────────────┘             │           └──────────────────┐
     ▼                                    ▼                              ▼
 Open Library                       wiktapi.dev                  word-bank-server
-(book catalog)                (en · nl · fr editions)      (word feed · Groq AI, Cerebras AI · SQLite)
+(book catalog)              (en · nl · fr · el editions)   (word feed · Groq AI, Cerebras AI · SQLite)
                                                                         │
                                                                         ▼
                                                                  word-bank-site
