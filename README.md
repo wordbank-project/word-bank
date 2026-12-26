@@ -8,7 +8,7 @@ Word Bank is a reading companion. Track what you want to read, are reading, or h
 
 _Web — [app.wordbankapp.com](https://app.wordbankapp.com) · iOS — coming soon_
 
-## ❤️ Support Word Bank
+## Support Word Bank
 
 Word Bank is free, open source, and has no ads — and it stays that way. There's no company behind it, just one developer and a few servers.
 
@@ -83,7 +83,7 @@ That's it.
 - **Lookups** — book searches go to Open Library, words to the dictionary and (English only) Datamuse, and a word you tap **Translate to** on goes to Google Translate.
 - **Full details** — the [privacy page](https://wordbankapp.com/privacy) lists everything that is sent, and where.
 
-## 🤝 Contributing
+## Contributing
 
 Bug reports, translations and code are all welcome. See the **[contribution guide](./CONTRIBUTING.md)** to get set up.
 
