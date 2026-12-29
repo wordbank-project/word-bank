@@ -9,7 +9,7 @@ Word Bank is a reading companion. Track what you want to read, are reading, or h
 _Web — [app.wordbankapp.com](https://app.wordbankapp.com) · iOS — coming soon_
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wordbank-project/word-bank-app/main/demo/demo.gif" width="300" alt="Searching for Dracula, saving the word precipice with a sentence, rating the book 4.5 stars, and opening the library in dark mode">
+  <img src="https://raw.githubusercontent.com/wordbank-project/word-bank-app/main/demo/demo.gif" width="300" alt="Searching for Dracula, saving the word precipice with a sentence, having AI explain a note about the book, rating the book 4.5 stars, and opening the library in dark mode">
 </p>
 
 ## What it does
@@ -19,7 +19,6 @@ _Web — [app.wordbankapp.com](https://app.wordbankapp.com) · iOS — coming so
 - **Find every word again** — search, filter and sort the words from all your books.
 - **Practice** — flashcards, an optional daily reminder, and stats for the words you keep forgetting.
 - **Get help from AI when you want it** — have a difficult sentence or your book notes explained.
-- **Light and dark mode** — for reading at any hour.
 
 [See all features](./docs/features.md)
 
@@ -39,7 +38,7 @@ Read real books in that language and save the words that stop you. Definitions a
 
 ## Privacy
 
-Your books, sentences and notes stay on your device. There's no account and no tracking in the app.
+Your books, sentences and notes are stored only on your device. There's no account and no tracking in the app.
 
 When you save a word, that word and its dictionary definition are added anonymously to the public word wall on [our website](https://wordbankapp.com). Looking things up and using the AI features also sends the text they need. [See what is sent, and where](./docs/privacy.md)
 
