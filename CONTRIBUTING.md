@@ -49,9 +49,11 @@ To use your own server, set `EXPO_PUBLIC_WORDS_FEED_API_URL` in `.env.local` and
 **Checks:**
 
 ```bash
-npm run lint
-npx tsc --noEmit
+npm run format
+npm run verify
 ```
+
+`verify` checks the formatting, lint and types.
 
 **Good to know:**
 
@@ -75,10 +77,11 @@ It runs at `http://localhost:4000/v1`. The AI features need an API key; `.env.ex
 **Checks:**
 
 ```bash
-npm run lint
-npm run build
-npm run test-rate-limit
+npm run format
+npm run verify
 ```
+
+`verify` checks the formatting, lint and types, and tests the rate limits.
 
 **Good to know:**
 
@@ -101,9 +104,11 @@ You don't need a `.env` file. Don't copy `.env.example` unchanged, because its p
 **Checks:**
 
 ```bash
-npm run check
-npm run build
+npm run format
+npm run verify
 ```
+
+`verify` checks the formatting, lint and types, and builds the site.
 
 **Translations:**
 
@@ -117,9 +122,10 @@ Word Bank promises no account and no tracking in the app, and keeps people's dat
 
 ## Code style
 
+- Prettier formats the code. VS Code does it when you save, if you have the Prettier extension; otherwise run `npm run format`.
 - Return early instead of nesting conditions.
 - Use braces around every `if`, `for` and `while` body.
-- Add a [TSDoc](https://tsdoc.org/) comment to functions, matching the code around them.
+- Add a [TSDoc](https://tsdoc.org/) comment to exported functions, and to others when something needs explaining.
 - Never commit API keys or `.env` files.
 
 ## License
