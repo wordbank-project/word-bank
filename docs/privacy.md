@@ -14,7 +14,7 @@ Your reading list, words, sentences, notes, reviews and practice stats are store
 | --- | --- | --- |
 | You search for a book, or a cover loads | What you typed, or the book's title and author | Open Library |
 | You look up a word | The word and its language | Our dictionary server |
-| You type a word | The letters you typed | Datamuse for English, our dictionary server for other languages |
+| You type a word | The letters you typed | Our own servers (older versions of the app: Datamuse for English) |
 | You tap **Translate to** | The word and the two language codes | Google Translate |
 | You save a word, if you agreed to share | The word and its public definition, part of speech and pronunciation | Our word feed |
 | The app shows example words, sentences or books | A language code | Our server, which asks the AI |
