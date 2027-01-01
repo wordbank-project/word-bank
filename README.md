@@ -40,7 +40,7 @@ Read real books in that language and save the words that stop you. Definitions a
 
 Your books, sentences and notes are stored only on your device. There's no account and no tracking in the app.
 
-When you save a word, that word and its dictionary definition are added anonymously to the public word wall on [our website](https://wordbankapp.com). Looking things up and using the AI features also sends the text they need. [See what is sent, and where](./docs/privacy.md)
+If you agree, each word you save and its dictionary definition are added anonymously to the public word wall on [our website](https://wordbankapp.com). The app asks once, and you can change it under More. Looking things up and using the AI features also sends the text they need. [See what is sent, and where](./docs/privacy.md)
 
 ## Source code
 

@@ -23,7 +23,7 @@ Open Library                       wiktapi.dev                  word-bank-server
 
 ## How data flows
 
-The app talks directly to the dictionary and book-search services and stores everything locally. Besides those lookups, it sends each saved word anonymously to `word-bank-server`, which the marketing site reads back for its word wall. It also sends any sentence, book notes or review you explicitly ask the AI to analyze, which the server passes to Groq (or Cerebras). [Privacy](./privacy.md) lists everything that is sent.
+The app talks directly to the dictionary and book-search services and stores everything locally. Besides those lookups, it sends saved words anonymously to `word-bank-server` if the user agreed to that, which the marketing site reads back for its word wall. It also sends any sentence, book notes or review you explicitly ask the AI to analyze, which the server passes to Groq (or Cerebras). [Privacy](./privacy.md) lists everything that is sent.
 
 The app's example words, sentences and books come from the AI on `word-bank-server`. When that can't be reached, it uses the ones from `random-reads`, an npm package that's built into the app and works offline.
 

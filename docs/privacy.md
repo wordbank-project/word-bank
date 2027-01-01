@@ -16,7 +16,7 @@ Your reading list, words, sentences, notes, reviews and practice stats are store
 | You look up a word | The word and its language | Our dictionary server |
 | You type a word | The letters you typed | Datamuse for English, our dictionary server for other languages |
 | You tap **Translate to** | The word and the two language codes | Google Translate |
-| You save a word | The word and its public definition, part of speech and pronunciation | Our word feed |
+| You save a word, if you agreed to share | The word and its public definition, part of speech and pronunciation | Our word feed |
 | The app shows example words, sentences or books | A language code | Our server, which asks the AI |
 | You tap **Analyze a sentence** | That sentence and the language | Our server, then the AI |
 | You tap **Analyze notes** | Your notes on that book, its title and author, and the language | Our server, then the AI |
@@ -27,7 +27,7 @@ The AI is Groq, or Cerebras when Groq is rate limited.
 
 ## The word wall
 
-**Saving a word always adds it to the public word wall** on [wordbankapp.com](https://wordbankapp.com). There is no setting to turn this off yet.
+**Your saved words are only added to the public word wall** on [wordbankapp.com](https://wordbankapp.com) **if you agree.** The app asks once, when you save a word, and you can change your answer under More. Words you shared before stay on the wall. Older versions of the app always shared saved words.
 
 It's anonymous: [word-bank-server](https://github.com/wordbank-project/word-bank-server) stores only the word, how often it was saved, and its public dictionary data. It never receives your reading list, your sentences or your notes with it.
 
