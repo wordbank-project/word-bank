@@ -4,21 +4,20 @@
 
 How the parts of Word Bank fit together. For what each repository is, see [Source code](../README.md#source-code).
 
-```text
-                        ┌──────────────────────────────┐
-                        │        word-bank-app         │   Expo / React Native
-                        │   Android · web · iOS soon   │   — on-device, offline
-                        │   random-reads (built in)    │   — example words, sentences, books
-                        └──┬─────────────┬───────────┬─┘
-        book search        │  definitions│           │  saved words · AI
-    ┌──────────────────────┘             │           └──────────────────┐
-    ▼                                    ▼                              ▼
-Open Library                       wiktapi.dev                  word-bank-server
-(book catalog)              (en · nl · fr · el editions)   (word feed · Groq AI, Cerebras AI · SQLite)
-                                                                        │
-                                                                        ▼
-                                                                 word-bank-site
-                                                        (marketing · live word wall)
+```mermaid
+flowchart TD
+    app["<b>word-bank-app</b><br/>Expo / React Native<br/>Android · web · iOS soon<br/>on-device, offline"]
+    reads["<b>random-reads</b><br/>example words,<br/>sentences, books"]
+    library(["<b>Open Library</b><br/>book catalog"])
+    dict["<b>wiktapi.dev</b><br/>dictionary<br/>en · nl · fr · el editions"]
+    server["<b>word-bank-server</b><br/>word feed in SQLite<br/>AI: Groq, Cerebras"]
+    site["<b>word-bank-site</b><br/>marketing<br/>live word wall"]
+
+    reads -.->|built in| app
+    app -->|book search| library
+    app -->|definitions| dict
+    app -->|saved words, AI| server
+    site -->|reads the word wall| server
 ```
 
 ## How data flows
@@ -29,38 +28,62 @@ The app's example words, sentences and books come from the AI on `word-bank-serv
 
 ## How the app stores data
 
-`word-bank-app` keeps everything in AsyncStorage on the device (`localStorage` on the web), as JSON under separate keys. Fields marked `?` are optional.
+`word-bank-app` keeps everything in AsyncStorage on the device (`localStorage` on the web), as JSON under separate keys.
 
-```text
-read_list                      one entry with all books
-└─ ReadListBook[]
-   ├─ key                      "/works/OL1168007W" (Open Library) or "custom_<timestamp>"
-   ├─ title, author, year, cover_i
-   ├─ status                   want | currently_reading | read
-   ├─ addedAt
-   ├─ rating?, review?, bookNotes?
-   └─ bookNotesAnalysis?, bookReviewAnalysis?      (AI results)
-        │
-        │  linked by the book's key
-        ▼
-words_<key>                    one entry per book
-└─ WordEntry[]
-   ├─ word, phonetic?
-   ├─ partOfSpeech, definition, exampleSentence?   (the chosen definition)
-   ├─ definitions?[], selectedDefinition?          (all definitions, at most 50)
-   ├─ sentence?, notes?                            (the reader's own)
-   └─ addedAt?, sourceLanguage?
-        ┊
-        ┊  matched on the word's text
-        ▼
-memory_word_stats              one entry with the practice results of all words
-└─ WordStat[]
-   └─ word, stillLearning, knewIt, lastReviewedAt
+```mermaid
+erDiagram
+    read_list ||--o| words_KEY : "linked by the book's key"
+    words_KEY }o..o| memory_word_stats : "matched on the word's text"
 
-sentence_analyses              the last 20 analyzed sentences, not linked to a book
-└─ AnalysisHistoryEntry[]
-   └─ text, lang, analysis { meaning }, createdAt
+    read_list {
+        string key "Open Library key or custom_(timestamp)"
+        string title
+        string author
+        string year
+        string cover_i
+        string status "want, currently_reading or read"
+        number addedAt
+        number rating "optional"
+        string review "optional"
+        string bookNotes "optional"
+        object bookNotesAnalysis "optional, AI result"
+        object bookReviewAnalysis "optional, AI result"
+    }
+    words_KEY {
+        string word
+        string phonetic "optional"
+        string partOfSpeech "of the chosen definition"
+        string definition "the chosen one"
+        string exampleSentence "optional, of the chosen definition"
+        array definitions "optional, all of them, at most 50"
+        number selectedDefinition "optional"
+        string sentence "optional, the reader's own"
+        string notes "optional, the reader's own"
+        number addedAt "optional"
+        string sourceLanguage "optional"
+    }
+    memory_word_stats {
+        string word
+        number stillLearning
+        number knewIt
+        number lastReviewedAt
+    }
+    sentence_analyses {
+        string text
+        string lang
+        object analysis "has the meaning"
+        number createdAt
+    }
 ```
+
+Each box is a list, and shows the fields of one item in it:
+
+| Key | Type | Entries |
+| --- | --- | --- |
+| `read_list` | `ReadListBook[]` | One entry with all books. A book's `key` is for example `/works/OL1168007W` (Open Library) or `custom_<timestamp>` |
+| `words_<key>` | `WordEntry[]` | One entry per book, with that book's words (`words_KEY` in the diagram) |
+| `memory_word_stats` | `WordStat[]` | One entry with the practice results of all words |
+| `sentence_analyses` | `AnalysisHistoryEntry[]` | One entry with the last 20 analyzed sentences, not linked to a book |
 
 Settings, such as the theme, languages and daily reminder, each have their own key.
 
