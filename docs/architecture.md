@@ -133,4 +133,4 @@ The site and the web app are static builds on Netlify. `wiktapi.dev` and `word-b
 - **Server** — Node, Express, and Node's built-in `node:sqlite`
 - **Dictionary API** — Nitro, better-sqlite3, a single SQLite file built from Wiktionary dumps
 - **Example suggestions** — [random-reads](https://www.npmjs.com/package/random-reads), our own TypeScript package without dependencies
-- **Data** — Wiktionary via [kaikki.org](https://kaikki.org) (definitions), [Open Library](https://openlibrary.org) (books), [Datamuse](https://www.datamuse.com/api/) (English autocomplete), [Groq](https://console.groq.com/) (AI, with [Cerebras](https://cloud.cerebras.ai/) as a second free tier it falls back to on a rate limit)
+- **Data** — Wiktionary via [kaikki.org](https://kaikki.org) (definitions), [Open Library](https://openlibrary.org) (books), [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (how common a word is, for [our word lists](https://github.com/wordbank-project/word-bank-server/tree/main/word-lists)), [Groq](https://console.groq.com/) (AI, with [Cerebras](https://cloud.cerebras.ai/) as a second free tier it falls back to on a rate limit)
